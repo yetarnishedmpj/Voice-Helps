@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Path - Voice Helps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Voice Helps</h1>
+    </header>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="roadmap.html">Path</a>
+        <a href="library.html">Library</a>
+        <button id="theme-toggle-btn" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </nav>
+    <div class="container">
+        <h2 id="path-title">Personalized Support Path</h2>
+        <div id="roadmap-container">
+            <p>Loading your personalized journey...</p>
+        </div>
+    </div>
+
+    <!-- Floating Panic Button -->
+    <button onclick="launchPanicMode()" style="position:fixed; bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; background:#ff7675; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-size:24px; z-index:1000; color: white; border: none; cursor: pointer;">🆘</button>
+
+    <script src="js/grounding.js"></script>
+    <script src="js/roadmap.js"></script>
+</body>
+</html>

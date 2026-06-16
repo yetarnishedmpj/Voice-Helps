@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Voice Helps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Voice Helps</h1>
+    </header>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="roadmap.html">Path</a>
+        <a href="library.html">Library</a>
+        <button id="theme-toggle-btn" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </nav>
+    <div class="container">
+        <section class="emergency-section" style="background: rgba(231, 76, 60, 0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--danger); margin-bottom: 30px;">
+            <h3 style="color: var(--danger); margin-top: 0;">Emergency Sanctuary</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><strong>988 Suicide & Crisis Lifeline:</strong> Call or text 988 (USA)</li>
+                <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                <li><strong>International Resources:</strong> <a href="https://www.befrienders.org/" target="_blank">Befrienders Worldwide</a></li>
+            </ul>
+        </section>
+
+        <h3>Regulation Library</h3>
+        <div class="roadmap-grid">
+            <div class="module-card">
+                <span class="tag">AUDIO</span>
+                <h4>White Noise: Gentle Rain</h4>
+                <p>Perfect for masking intrusive thoughts during drafting.</p>
+                <button class="btn-secondary">Listen</button>
+            </div>
+            <div class="module-card">
+                <span class="tag">READING</span>
+                <h4>Understanding "Flooding"</h4>
+                <p>Why your brain shuts down during conflict.</p>
+                <button class="btn-secondary">Read Article</button>
+            </div>
+            <div class="module-card">
+                <span class="tag">EXERCISE</span>
+                <h4>Progressive Muscle Relaxation</h4>
+                <p>A guided walkthrough for releasing physical tension.</p>
+                <button class="btn-secondary" onclick="launchPanicMode()">Try Grounding</button>
+            </div>
+        </div>
+        
+        <div class="module-card" style="margin-top: 30px; border-left-color: var(--accent);">
+            <h3>Support Circle</h3>
+            <p>Anonymously share a positive affirmation for others in the community.</p>
+            <input type="text" id="affirmation-input" placeholder="e.g., You are doing your best, and that is enough.">
+            <button class="btn-primary" onclick="shareAffirmation()">Share to Circle</button>
+        </div>
+    </div>
+
+    <!-- Floating Panic Button -->
+    <button onclick="launchPanicMode()" style="position:fixed; bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; background:#ff7675; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-size:24px; z-index:1000; color: white; border: none; cursor: pointer;">🆘</button>
+
+    <script src="js/grounding.js"></script>
+    <script>
+        function shareAffirmation() {
+            const val = document.getElementById('affirmation-input').value;
+            if (val) {
+                alert('Thank you. Your kindness has been added to the Support Circle.');
+                document.getElementById('affirmation-input').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

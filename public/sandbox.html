@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox - Voice Helps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Voice Helps</h1>
+    </header>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="roadmap.html">Path</a>
+        <a href="library.html">Library</a>
+        <button id="theme-toggle-btn" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </nav>
+    <div class="container">
+        <div id="setup-area">
+            <h3>Simulation Setup</h3>
+            <p>Select a scenario or describe your own custom challenge.</p>
+            
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Common Scenarios:</label>
+            <select id="persona-select" style="width: 100%; padding: 12px; border-radius: 8px; margin-bottom: 20px; background: var(--card-bg); color: var(--text);">
+                <optgroup label="Workplace">
+                    <option value="A micromanaging boss who questions every detail">Micromanaging Boss</option>
+                    <option value="A passive-aggressive colleague who takes credit for your work">Passive-Aggressive Colleague</option>
+                    <option value="A client who constantly pushes beyond agreed boundaries">Demanding Client</option>
+                </optgroup>
+                <optgroup label="Family & Partners">
+                    <option value="A parent who guilt-trips you for setting boundaries">Narcissistic Parent</option>
+                    <option value="A partner who becomes emotionally unavailable during talk">Avoidant Partner</option>
+                    <option value="An overbearing relative who gives unsolicited advice">Critical Relative</option>
+                </optgroup>
+                <optgroup label="Social & Community">
+                    <option value="A friend who only talks about themselves and ignores your needs">One-Sided Friend</option>
+                    <option value="A neighbor who repeatedly violates your privacy">Intrusive Neighbor</option>
+                    <option value="A 'devil's advocate' friend who dismisses your feelings">Dismissive Acquaintance</option>
+                </optgroup>
+                <option value="CUSTOM">-- Describe My Own Scenario --</option>
+            </select>
+
+            <div id="custom-scenario-area" style="display:none;">
+                <label style="font-weight: bold; display: block; margin-bottom: 5px;">Describe the persona/situation:</label>
+                <textarea id="custom-persona" placeholder="e.g., A landlord who is being dismissive of repairs, or a sibling who is being overly judgmental about my life choices..."></textarea>
+            </div>
+
+            <button class="btn-primary" onclick="startSimulation()">Start Practice Session</button>
+        </div>
+
+        <div id="chat-area" style="display:none;">
+            <div id="chat-history" style="height: 450px; overflow-y: auto; border: 1px solid var(--input-border); padding: 20px; border-radius: 12px; margin-bottom: 20px; background: var(--nav-bg);">
+                <!-- Messages go here -->
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="user-input" placeholder="Type your response..." style="flex: 1; padding: 12px; border: 2px solid var(--input-border); border-radius: 10px; background: var(--card-bg); color: var(--text);">
+                <button class="btn-primary" onclick="sendMessage()">Send</button>
+            </div>
+            <button class="btn-secondary" style="margin-top: 20px;" onclick="location.reload()">End Session</button>
+        </div>
+    </div>
+
+    <!-- Floating Panic Button -->
+    <button onclick="launchPanicMode()" style="position:fixed; bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; background:#ff7675; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-size:24px; z-index:1000; color: white; border: none; cursor: pointer;">🆘</button>
+
+    <script src="js/grounding.js"></script>
+    <script src="js/sandbox.js"></script>
+    <script>
+        document.getElementById('persona-select').addEventListener('change', function() {
+            document.getElementById('custom-scenario-area').style.display = this.value === 'CUSTOM' ? 'block' : 'none';
+        });
+
+        const originalStart = startSimulation;
+        startSimulation = function() {
+            const select = document.getElementById('persona-select');
+            if (select.value === 'CUSTOM') {
+                const desc = document.getElementById('custom-persona').value;
+                if (!desc) return alert("Please describe your scenario.");
+                persona = desc;
+                document.getElementById('setup-area').style.display = 'none';
+                document.getElementById('chat-area').style.display = 'block';
+                addMessage("System", `Simulation started for custom scenario: ${desc}.`, 'system');
+            } else {
+                originalStart();
+            }
+        };
+    </script>
+</body>
+</html>

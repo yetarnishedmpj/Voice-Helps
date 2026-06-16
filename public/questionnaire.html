@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment - Trauma-Informed Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Onboarding Assessment</h1>
+    </header>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="workspace.html">Safe Workspace</a>
+        <a href="roadmap.html">Full Path</a>
+        <a href="questionnaire.html">Assessment</a>
+    </nav>
+    <div class="container">
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        
+        <div id="question-container">
+            <!-- Dynamically populated -->
+        </div>
+
+        <div class="btn-group" style="margin-top: 20px;">
+            <button id="prev-btn" class="btn-secondary" style="display:none;" onclick="prevQuestion()">Previous</button>
+            <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <p class="disclaimer">This tool provides communication assistance, not medical therapy. Data is used to personalize your curriculum.</p>
+    </div>
+    <script src="js/questionnaire.js"></script>
+</body>
+</html>
